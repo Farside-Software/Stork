@@ -124,8 +124,18 @@ final class MarbleScene: SKScene {
         pendingMarbles.removeAll { !wanted.contains($0.id) }
         let fresh = marbles.filter { !knownIDs.contains($0.id) }
         guard !fresh.isEmpty else { return }
+        #if DEBUG
+        let hadMarbles = !knownIDs.isEmpty
+        #endif
         knownIDs.formUnion(fresh.map(\.id))
         if !isReady { pendingMarbles += fresh; return }
+        #if DEBUG
+        // -StorkJarDropDelay 1.2: hold a marble added later (not the first fill) until the entry sheet has closed (app preview recording).
+        if hadMarbles, let delay = DebugLaunchOptions.jarDropDelay {
+            run(.sequence([.wait(forDuration: delay), .run { [weak self] in self?.drop(fresh) }]))
+            return
+        }
+        #endif
         drop(fresh)
     }
 
