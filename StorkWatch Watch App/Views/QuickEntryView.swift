@@ -104,6 +104,13 @@ struct QuickEntryView: View {
             }
             .padding()
         }
+        .defaultScrollAnchor(UserDefaults.standard.string(forKey: "StorkWatchScroll") == "bottom" ? .bottom : .top)
+        .task {
+            let d = UserDefaults.standard
+            if d.object(forKey: "StorkWatchBoys") != nil { boyCount = d.integer(forKey: "StorkWatchBoys"); girlCount = d.integer(forKey: "StorkWatchGirls") }
+            if d.string(forKey: "StorkWatchMethod") == "csection" { deliveryMethod = .cSection }
+            if d.bool(forKey: "StorkWatchAutoSave") { try? await Task.sleep(nanoseconds: 1_500_000_000); saveDelivery() }
+        }
         .sheet(isPresented: $showingConfirmation) {
             ConfirmationView(delivery: savedDelivery) {
                 showingConfirmation = false

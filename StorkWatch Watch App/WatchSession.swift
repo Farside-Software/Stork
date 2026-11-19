@@ -32,11 +32,27 @@ final class WatchSession {
 
     init() {
         do {
-            container = try StorkStore.makeContainer(inAppGroup: true)
+            container = try StorkStore.makeContainer(inMemory: DebugLaunchOptions.inMemoryStore, inAppGroup: true)
         } catch {
             fatalError("[StorkWatch] Failed to open the local store: \(error)")
         }
 
+        #if DEBUG
+        if DebugLaunchOptions.seedWrapSample {
+            for d in DebugSampleBirths.twoYears() { container.mainContext.insert(d) }
+            let cal = Calendar.current
+            let specs: [(Int, [Sex], DeliveryMethod)] = [(1, [.female], .vaginal), (2, [.male], .cSection), (3, [.male, .female], .vaginal)]
+            for (hrs, sexes, method) in specs {
+                let when = cal.date(byAdding: .hour, value: -hrs, to: .now) ?? .now
+                if !cal.isDateInToday(when) { continue }
+                let babies = sexes.map { Baby(nurseCatch: false, nicuStay: false, sex: $0, weight: 112, height: 19.5, birthday: when) }
+                let d = Delivery(date: when, babies: babies, babyCount: babies.count, deliveryMethod: method, epiduralUsed: true, role: .primaryNurse)
+                for b in babies { b.delivery = d }
+                container.mainContext.insert(d)
+            }
+            try? container.mainContext.save()
+        }
+        #endif
         let changes = DeliveryChangeCenter()
         observeDeliveryChanges = ObserveDeliveryChangesUseCase(center: changes)
 

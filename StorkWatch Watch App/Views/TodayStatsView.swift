@@ -119,6 +119,7 @@ struct TodayStatsView: View {
             }
             .padding()
         }
+        .defaultScrollAnchor(UserDefaults.standard.string(forKey: "StorkWatchScroll") == "bottom" ? .bottom : .top)
         .navigationTitle("Stork")
         .refreshable {
             await refreshData()
