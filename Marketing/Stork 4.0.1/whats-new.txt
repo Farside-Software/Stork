@@ -1,0 +1,4 @@
+Stork is easier to read and use for more people.
+Text and buttons now have stronger contrast, and Increase Contrast makes them stronger still.
+With Reduce Motion on, Stork no longer animates the jar, confetti or screen changes.
+Calendar days show a different shape for boys, girls and losses, and VoiceOver reads the babies' sex for each day.
