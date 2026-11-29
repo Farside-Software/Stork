@@ -27,14 +27,14 @@ public struct RootView: View {
         ZStack {
             switch stage {
             case .splash:
-                SplashView { withAnimation { stage = .onboarding } }
-                    .transition(.move(edge: .leading).combined(with: .opacity))
+                SplashView { StorkMotion.withAnimation { stage = .onboarding } }
+                    .storkTransition(.move(edge: .leading).combined(with: .opacity))
             case .onboarding:
                 OnboardingView {
                     isOnboardingComplete = true
-                    withAnimation { stage = .main }
+                    StorkMotion.withAnimation { stage = .main }
                 }
-                .transition(.move(edge: .trailing).combined(with: .opacity))
+                .storkTransition(.move(edge: .trailing).combined(with: .opacity))
             case .main:
                 MainView(session: session)
             }
@@ -48,7 +48,7 @@ public struct RootView: View {
                     .transition(.opacity)
             }
         }
-        .animation(.easeInOut(duration: 0.2), value: session.appLock.isLocked)
+        .storkAnimation(.easeInOut(duration: 0.2), value: session.appLock.isLocked)
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background: session.appLock.sceneDidEnterBackground()

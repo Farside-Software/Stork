@@ -84,7 +84,7 @@ struct ProSection: View {
                 HStack(spacing: 12) {
                     Image(systemName: "checkmark.seal.fill")
                         .font(.title2)
-                        .foregroundStyle(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .top, endPoint: .bottom))
+                        .foregroundStyle(LinearGradient(colors: [.storkBlueInk, .storkPurpleInk], startPoint: .top, endPoint: .bottom))
                         .frame(width: 40)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
@@ -112,10 +112,10 @@ struct PreferencesSection: View {
     var body: some View {
         Section {
             Toggle(isOn: $useMetricUnits) { Label(String(localized: "Metric Units", bundle: .module), systemImage: "ruler") }
-                .tint(.storkPurple)
+                .tint(.storkPurpleInk)
                 .onChange(of: useMetricUnits) { _, _ in Haptics.lightImpact() }
             Toggle(isOn: $useDayMonthYearDates) { Label(String(localized: "Day–Month–Year Dates", bundle: .module), systemImage: "calendar") }
-                .tint(.storkPurple)
+                .tint(.storkPurpleInk)
                 .onChange(of: useDayMonthYearDates) { _, _ in Haptics.lightImpact() }
         }
     }
@@ -178,7 +178,7 @@ struct SyncSection: View {
                         Haptics.lightImpact()
                         Task { await triggerManualSync() }
                     } label: {
-                        Text("Sync", bundle: .module).font(.subheadline.bold()).foregroundStyle(.storkBlue)
+                        Text("Sync", bundle: .module).font(.subheadline.bold()).foregroundStyle(.storkBlueInk)
                     }
                     .buttonStyle(.plain)
                 }
@@ -248,7 +248,7 @@ struct PrivacySection: View {
             )) {
                 Label(String(localized: "Require Face ID", bundle: .module), systemImage: "faceid")
             }
-            .tint(.storkPurple)
+            .tint(.storkPurpleInk)
 
             if lock.isEnabled {
                 Picker(selection: $timeout) {
@@ -369,11 +369,11 @@ struct AboutSection: View {
             LabeledContent(String(localized: "Version", bundle: .module), value: model.appVersion)
             LabeledContent(String(localized: "Developer", bundle: .module)) {
                 Link("Nick Molargik", destination: URL(string: "https://www.linkedin.com/in/nicholas-molargik/")!)
-                    .foregroundStyle(.storkBlue)
+                    .foregroundStyle(.storkBlueInk)
             }
             LabeledContent(String(localized: "Publisher", bundle: .module)) {
                 Link(Company.name, destination: Company.website)
-                    .foregroundStyle(.storkBlue)
+                    .foregroundStyle(.storkBlueInk)
             }
             Link(destination: URL(string: "https://apps.apple.com/app/id6740038476?action=write-review")!) {
                 Label(String(localized: "Rate Stork", bundle: .module), systemImage: "star.fill")

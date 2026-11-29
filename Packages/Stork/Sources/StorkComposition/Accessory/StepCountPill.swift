@@ -39,7 +39,7 @@ struct StepCountPill: View {
                     }
                 } label: {
                     HStack(spacing: 8) {
-                        Image(systemName: "figure.walk").imageScale(.medium).foregroundStyle(.storkPurple)
+                        Image(systemName: "figure.walk").imageScale(.medium).foregroundStyle(.storkPurpleInk)
                         Text("Connect Health", bundle: .module).font(.footnote).foregroundStyle(.secondary)
                     }
                     .contentShape(Rectangle())

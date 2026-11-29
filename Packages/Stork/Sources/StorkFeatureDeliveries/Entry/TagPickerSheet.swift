@@ -37,7 +37,7 @@ struct TagPickerSheet: View {
                                     Circle().fill(Color(hex: preset.colorHex) ?? .blue).frame(width: 12, height: 12)
                                     Text(preset.name).foregroundStyle(.primary)
                                     Spacer()
-                                    Image(systemName: "plus.circle").foregroundStyle(.storkPurple)
+                                    Image(systemName: "plus.circle").foregroundStyle(.storkPurpleInk)
                                 }
                             }
                         }
@@ -89,7 +89,7 @@ struct TagPickerSheet: View {
                         Label(String(localized: "Create Tag", bundle: .module), systemImage: "plus.circle.fill")
                     }
                     .disabled(newTagName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .tint(.storkPurple)
+                    .tint(.storkPurpleInk)
                 }
 
                 if !model.selectedTags.isEmpty {

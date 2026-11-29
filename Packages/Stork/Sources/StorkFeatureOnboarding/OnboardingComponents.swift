@@ -42,7 +42,7 @@ extension View {
         self
             .buttonStyle(.glassProminent)
             .controlSize(.large)
-            .tint(.storkPurple)
+            .tint(.storkPurpleFill)
     }
 }
 

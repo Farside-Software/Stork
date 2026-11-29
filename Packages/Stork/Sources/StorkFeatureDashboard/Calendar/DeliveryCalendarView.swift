@@ -168,12 +168,12 @@ public struct DeliveryCalendarView: View {
 
     private func changeMonth(by value: Int) {
         if let newMonth = calendar.date(byAdding: .month, value: value, to: displayedMonth) {
-            withAnimation(.easeInOut(duration: 0.2)) { displayedMonth = newMonth }
+            StorkMotion.withAnimation(.easeInOut(duration: 0.2)) { displayedMonth = newMonth }
         }
     }
 
     private func goToToday() {
-        withAnimation(.easeInOut(duration: 0.2)) { displayedMonth = Date(); selectedDate = Date() }
+        StorkMotion.withAnimation(.easeInOut(duration: 0.2)) { displayedMonth = Date(); selectedDate = Date() }
     }
 
     private func formattedDate(_ date: Date) -> String {
@@ -198,7 +198,7 @@ private struct HeatMapToggle: View {
             if isProUnlocked {
                 Toggle(String(localized: "Heat Map", bundle: .module), isOn: $heatMapEnabled)
                     .labelsHidden()
-                    .tint(.storkPurple)
+                    .tint(.storkPurpleInk)
                     .onChange(of: heatMapEnabled) { _, _ in Haptics.lightImpact() }
             } else {
                 Button {
@@ -208,7 +208,7 @@ private struct HeatMapToggle: View {
                     Text("Unlock", bundle: .module).font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.bordered)
-                .tint(.storkPurple)
+                .tint(.storkPurpleInk)
             }
         }
     }
@@ -301,7 +301,7 @@ private struct DeliveryCalendarRowView: View {
             Spacer()
             HStack(spacing: 8) {
                 if delivery.epiduralUsed {
-                    Image(systemName: "syringe").imageScale(.small).foregroundStyle(.storkBlue).accessibilityLabel(Text("Epidural used", bundle: .module))
+                    Image(systemName: "syringe").imageScale(.small).foregroundStyle(.storkBlueInk).accessibilityLabel(Text("Epidural used", bundle: .module))
                 }
                 if delivery.babies?.contains(where: { $0.nicuStay }) == true {
                     Image(systemName: "cross.circle").imageScale(.small).foregroundStyle(.orange).accessibilityLabel(Text("NICU stay", bundle: .module))

@@ -16,6 +16,7 @@ enum StatIntro {
     private static let window: TimeInterval = 4
 
     static func shouldAnimate() -> Bool {
+        if StorkMotion.isReduced { return false }
         guard let openedAt else { openedAt = Date(); return true }
         return Date().timeIntervalSince(openedAt) < window
     }
@@ -53,15 +54,15 @@ public struct AnimatedNumber: View {
             .font(font)
             .fontWeight(fontWeight)
             .foregroundStyle(color)
-            .contentTransition(.numericText(value: displayedValue))
+            .storkNumericText(value: displayedValue)
             .accessibilityLabel(String(format: format, value))
             .onAppear {
                 guard !hasAppeared else { return }
                 hasAppeared = true
-                if StatIntro.shouldAnimate() { withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
+                if StatIntro.shouldAnimate() { StorkMotion.withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
             }
             .onChange(of: value) { _, newValue in
-                withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
+                StorkMotion.withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
             }
     }
 }
@@ -93,7 +94,7 @@ public struct AnimatedPercentage: View {
     public var body: some View {
         HStack(spacing: 0) {
             Text(String(format: "%.1f", displayedValue))
-                .contentTransition(.numericText(value: displayedValue))
+                .storkNumericText(value: displayedValue)
             Text("%", bundle: .module)
         }
         .font(font)
@@ -104,10 +105,10 @@ public struct AnimatedPercentage: View {
         .onAppear {
             guard !hasAppeared else { return }
             hasAppeared = true
-            if StatIntro.shouldAnimate() { withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
+            if StatIntro.shouldAnimate() { StorkMotion.withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
         }
         .onChange(of: value) { _, newValue in
-            withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
+            StorkMotion.withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
         }
     }
 }
@@ -167,12 +168,12 @@ public struct AnimatedProgressBar: View {
                 return
             }
             displayedSegments = segments.map { _ in 0 }
-            withAnimation(.spring(duration: 1.0, bounce: 0.2)) {
+            StorkMotion.withAnimation(.spring(duration: 1.0, bounce: 0.2)) {
                 displayedSegments = segments.map { $0.value }
             }
         }
         .onChange(of: segments.map { $0.value }) { _, newValues in
-            withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedSegments = newValues }
+            StorkMotion.withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedSegments = newValues }
         }
     }
 }
@@ -207,7 +208,7 @@ public struct AnimatedStatText: View {
     public var body: some View {
         HStack(spacing: 4) {
             Text(String(format: format, displayedValue))
-                .contentTransition(.numericText(value: displayedValue))
+                .storkNumericText(value: displayedValue)
             Text(suffix)
         }
         .font(font)
@@ -217,10 +218,10 @@ public struct AnimatedStatText: View {
         .onAppear {
             guard !hasAppeared else { return }
             hasAppeared = true
-            if StatIntro.shouldAnimate() { withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
+            if StatIntro.shouldAnimate() { StorkMotion.withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
         }
         .onChange(of: value) { _, newValue in
-            withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
+            StorkMotion.withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
         }
     }
 }
@@ -254,15 +255,15 @@ public struct AnimatedInteger: View {
             .font(font)
             .fontWeight(fontWeight)
             .foregroundStyle(color)
-            .contentTransition(.numericText(value: Double(displayedValue)))
+            .storkNumericText(value: Double(displayedValue))
             .accessibilityLabel(Text("\(value)", bundle: .module))
             .onAppear {
                 guard !hasAppeared else { return }
                 hasAppeared = true
-                if StatIntro.shouldAnimate() { withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
+                if StatIntro.shouldAnimate() { StorkMotion.withAnimation(.spring(duration: 0.8, bounce: 0.2)) { displayedValue = value } } else { displayedValue = value }
             }
             .onChange(of: value) { _, newValue in
-                withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
+                StorkMotion.withAnimation(.spring(duration: 0.6, bounce: 0.15)) { displayedValue = newValue }
             }
     }
 }

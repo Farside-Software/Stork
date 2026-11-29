@@ -14,7 +14,7 @@ struct DayOfWeekCard: View {
     private typealias Days = DeliveryStatistics.DayOfWeekStats
 
     var body: some View {
-        InsightCard(title: String(localized: "Day of Week", bundle: .module), systemImage: "calendar", accent: .storkPink) {
+        InsightCard(title: String(localized: "Day of Week", bundle: .module), systemImage: "calendar", accent: .storkPinkInk) {
             let stats = DeliveryStatistics.dayOfWeekStats(deliveries: deliveries)
             VStack(alignment: .leading, spacing: 12) {
                 if stats.total > 0 {
@@ -22,7 +22,7 @@ struct DayOfWeekCard: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Busiest Day", bundle: .module).font(.caption).foregroundStyle(.secondary)
-                                Text(Days.fullDayNames[busiestDay]).font(.title2.bold()).foregroundStyle(.storkPink)
+                                Text(Days.fullDayNames[busiestDay]).font(.title2.bold()).foregroundStyle(.storkPinkInk)
                             }
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {

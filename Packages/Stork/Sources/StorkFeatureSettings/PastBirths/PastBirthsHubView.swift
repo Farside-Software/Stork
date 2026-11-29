@@ -44,7 +44,7 @@ struct PastBirthsHubView: View {
                 Text(detail, bundle: .module).font(.caption).foregroundStyle(.secondary)
             }
         } icon: {
-            Image(systemName: systemImage).foregroundStyle(.storkBlue)
+            Image(systemName: systemImage).foregroundStyle(.storkBlueInk)
         }
     }
 }

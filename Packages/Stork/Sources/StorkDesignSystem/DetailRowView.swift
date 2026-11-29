@@ -172,8 +172,8 @@ private struct SymbolRenderingModifier: ViewModifier {
 #if DEBUG
 #Preview {
     VStack(spacing: 16) {
-        DetailRowView(style: .feature, systemImage: "heart.fill", title: "Feature Row", tint: .storkPink)
-        DetailRowView(style: .insight, systemImage: "chart.bar.fill", title: "Insight Row", subtitle: "With a subtitle", tint: .storkBlue) {
+        DetailRowView(style: .feature, systemImage: "heart.fill", title: "Feature Row", tint: .storkPinkInk)
+        DetailRowView(style: .insight, systemImage: "chart.bar.fill", title: "Insight Row", subtitle: "With a subtitle", tint: .storkBlueInk) {
             Text("12", bundle: .module).bold()
         }
     }

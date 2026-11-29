@@ -117,7 +117,7 @@ struct DeliveryFilterSheet: View {
                                     Text(tag.name)
                                 }
                             }
-                            .tint(.storkPurple)
+                            .tint(.storkPurpleInk)
                         }
                     } header: {
                         Text("Tags", bundle: .module)
@@ -128,7 +128,7 @@ struct DeliveryFilterSheet: View {
 
                 Section(String(localized: "Notes", bundle: .module)) {
                     Toggle(String(localized: "Has Notes", bundle: .module), isOn: $tempFilter.hasNotesOnly)
-                        .tint(.storkOrange)
+                        .tint(.storkOrangeInk)
                 }
             }
             .navigationTitle(Text("Filter Deliveries", bundle: .module))

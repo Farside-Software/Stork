@@ -13,7 +13,7 @@ struct BabyMeasurementsCard: View {
     let deliveries: [Delivery]
 
     var body: some View {
-        InsightCard(title: String(localized: "Baby Measurements", bundle: .module), systemImage: "ruler", accent: .storkOrange) {
+        InsightCard(title: String(localized: "Baby Measurements", bundle: .module), systemImage: "ruler", accent: .storkOrangeInk) {
             let stats = DeliveryStatistics.babyMeasurementStats(deliveries: deliveries)
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top, spacing: 8) {

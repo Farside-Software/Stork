@@ -138,7 +138,7 @@ public struct DashboardView: View {
             YearWrapPromptCard(
                 year: wrapYear,
                 onOpen: { model.presentedWrapYear = wrapYear },
-                onDismiss: { withAnimation { model.dismissWrapPrompt(year: wrapYear) } }
+                onDismiss: { StorkMotion.withAnimation { model.dismissWrapPrompt(year: wrapYear) } }
             )
             .transition(.opacity)
         }
@@ -167,7 +167,7 @@ public struct DashboardView: View {
                 Haptics.lightImpact()
                 requestProUpgrade(.insightCards)
             } label: {
-                InsightCard(title: card.displayName, systemImage: card.systemImage, accent: .storkPurple) {
+                InsightCard(title: card.displayName, systemImage: card.systemImage, accent: .storkPurpleInk) {
                     HStack(spacing: 12) {
                         Image(systemName: "lock.fill").font(.title3).foregroundStyle(.secondary).accessibilityHidden(true)
                         Text("Unlock insight cards with Stork Pro", bundle: .module)

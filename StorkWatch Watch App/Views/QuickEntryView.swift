@@ -93,7 +93,7 @@ struct QuickEntryView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(.storkBlue)
+                .tint(.storkBlueFill)
                 .disabled(!canSave)
 
                 if !canSave {

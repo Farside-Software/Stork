@@ -20,7 +20,7 @@ public struct ProBadge: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 7)
             .padding(.vertical, 3)
-            .background(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .leading, endPoint: .trailing), in: Capsule())
+            .background(LinearGradient(colors: [.storkBlueFill, .storkPurpleFill], startPoint: .leading, endPoint: .trailing), in: Capsule())
             .accessibilityLabel(Text("Stork Pro", bundle: .module))
     }
 }
@@ -54,7 +54,7 @@ public struct ProUpsellRow: View {
             HStack(spacing: 12) {
                 Image(systemName: "sparkles")
                     .font(.title2)
-                    .foregroundStyle(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .top, endPoint: .bottom))
+                    .foregroundStyle(LinearGradient(colors: [.storkBlueInk, .storkPurpleInk], startPoint: .top, endPoint: .bottom))
                     .frame(width: 40)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {

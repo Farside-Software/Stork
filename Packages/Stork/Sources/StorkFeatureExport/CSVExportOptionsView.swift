@@ -111,7 +111,7 @@ struct CSVExportOptionsView: View {
             Section {
                 if exportURL != nil {
                     Button { showShareSheet = true } label: { Label(String(localized: "Share CSV File", bundle: .module), systemImage: "square.and.arrow.up") }
-                        .tint(.storkBlue)
+                        .tint(.storkBlueInk)
                 } else {
                     Button {
                         exportCSV()

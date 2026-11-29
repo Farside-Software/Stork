@@ -27,10 +27,10 @@ public struct ExportView: View {
             }
 
             Section {
-                exportRow(icon: "doc.richtext.fill", color: .storkPurple, title: String(localized: "PDF Report", bundle: .module), subtitle: String(localized: "Generate a summary report with charts", bundle: .module), locked: !model.isProUnlocked) {
+                exportRow(icon: "doc.richtext.fill", color: .storkPurpleInk, title: String(localized: "PDF Report", bundle: .module), subtitle: String(localized: "Generate a summary report with charts", bundle: .module), locked: !model.isProUnlocked) {
                     if model.isProUnlocked { showPDFOptions = true } else { requestProUpgrade(.pdfExport) }
                 }
-                exportRow(icon: "tablecells.fill", color: .storkBlue, title: String(localized: "CSV Export", bundle: .module), subtitle: String(localized: "Export data for spreadsheets or backup", bundle: .module), locked: !model.isProUnlocked) {
+                exportRow(icon: "tablecells.fill", color: .storkBlueInk, title: String(localized: "CSV Export", bundle: .module), subtitle: String(localized: "Export data for spreadsheets or backup", bundle: .module), locked: !model.isProUnlocked) {
                     if model.isProUnlocked { showCSVOptions = true } else { requestProUpgrade(.csvExport) }
                 }
             } header: {
@@ -48,7 +48,7 @@ public struct ExportView: View {
                     ShareCardView(model: model)
                 } label: {
                     HStack {
-                        Image(systemName: "photo.on.rectangle.angled").font(.title2).foregroundStyle(.storkPink).frame(width: 40).accessibilityHidden(true)
+                        Image(systemName: "photo.on.rectangle.angled").font(.title2).foregroundStyle(.storkPinkInk).frame(width: 40).accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Share Cards", bundle: .module).font(.headline)
                             Text("Share statistics and milestones as images", bundle: .module).font(.caption).foregroundStyle(.secondary)

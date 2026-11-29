@@ -69,7 +69,7 @@ public struct JarHistoryView: View {
                     Circle()
                         .fill(dotColor(for: index))
                         .frame(width: selectedPage == index ? 10 : 7, height: selectedPage == index ? 10 : 7)
-                        .animation(.easeInOut(duration: 0.2), value: selectedPage)
+                        .storkAnimation(.easeInOut(duration: 0.2), value: selectedPage)
                 }
             }
             .accessibilityElement(children: .ignore)

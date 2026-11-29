@@ -12,9 +12,9 @@ import StorkCore
 public extension DeliveryMethod {
     var accentColor: Color {
         switch self {
-        case .vaginal: .storkBlue
-        case .cSection: .storkOrange
-        case .vBac: .storkPurple
+        case .vaginal: .storkBlueInk
+        case .cSection: .storkOrangeInk
+        case .vBac: .storkPurpleInk
         }
     }
 }

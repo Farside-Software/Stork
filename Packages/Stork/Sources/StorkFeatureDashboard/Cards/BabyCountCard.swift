@@ -22,7 +22,7 @@ struct BabyCountCard: View {
     }
 
     var body: some View {
-        InsightCard(title: String(localized: "Babies per Delivery", bundle: .module), systemImage: "figure.2.and.child.holdinghands", accent: .storkPink) {
+        InsightCard(title: String(localized: "Babies per Delivery", bundle: .module), systemImage: "figure.2.and.child.holdinghands", accent: .storkPinkInk) {
             let average = DeliveryStatistics.averageBabyCount(deliveries: deliveries)
             let monthlyCounts = DeliveryStatistics.monthlyBabyCounts(deliveries: deliveries)
             // The statistic is newest-first; the chart reads oldest to newest, left to right.
@@ -56,7 +56,7 @@ struct BabyCountCard: View {
                                 .foregroundStyle(LinearGradient(colors: [.storkPink.opacity(0.35), .clear], startPoint: .top, endPoint: .bottom))
                                 .interpolationMethod(.catmullRom)
                             LineMark(x: .value("Month", label), y: .value("Babies", count))
-                                .foregroundStyle(.storkPink)
+                                .foregroundStyle(.storkPinkInk)
                                 .interpolationMethod(.catmullRom)
                                 .symbol(Circle())
                                 .symbolSize(30)

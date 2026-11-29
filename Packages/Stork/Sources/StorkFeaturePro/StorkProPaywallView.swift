@@ -83,7 +83,7 @@ public struct StorkProPaywallView: View {
         VStack(spacing: 12) {
             Image(systemName: "sparkles")
                 .font(.system(size: 56))
-                .foregroundStyle(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .foregroundStyle(LinearGradient(colors: [.storkBlueInk, .storkPurpleInk], startPoint: .topLeading, endPoint: .bottomTrailing))
                 .accessibilityHidden(true)
             Text("Go further with Stork Pro", bundle: .module)
                 .font(.title.bold())
@@ -152,7 +152,7 @@ public struct StorkProPaywallView: View {
                 }
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
-                .tint(.storkPurple)
+                .tint(.storkPurpleFill)
                 .disabled(store.isLoading || store.product == nil)
                 .accessibilityIdentifier("paywall.purchase")
 
@@ -192,7 +192,7 @@ public struct StorkProPaywallView: View {
             Link(destination: Self.termsOfUseURL) { Text("Terms of Use", bundle: .module) }
         }
         .font(.footnote)
-        .foregroundStyle(.storkBlue)
+        .foregroundStyle(.storkBlueInk)
     }
 
     private func finishUnlocked() {

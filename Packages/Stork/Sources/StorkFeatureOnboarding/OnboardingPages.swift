@@ -75,7 +75,7 @@ struct OnboardingFeaturePage: View {
         switch step {
         case .privacy:
             return OnboardingPresentation(
-                icon: "lock.shield.fill", tint: .storkPurple,
+                icon: "lock.shield.fill", tint: .storkPurpleInk,
                 title: String(localized: "Your Privacy Matters", bundle: .module),
                 subtitle: String(localized: "Stork is designed to keep your data private and secure.", bundle: .module))
         case .health:
@@ -109,13 +109,13 @@ struct OnboardingFeaturePage: View {
         switch step {
         case .privacy:
             OnboardingFeatureCard {
-                OnboardingFeatureRow(icon: "iphone", tint: .storkBlue, title: String(localized: "On-Device Storage", bundle: .module), detail: String(localized: "Your data stays on your device and in your personal iCloud.", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "iphone", tint: .storkBlueInk, title: String(localized: "On-Device Storage", bundle: .module), detail: String(localized: "Your data stays on your device and in your personal iCloud.", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "person.fill.questionmark", tint: .storkOrange, title: String(localized: "No Patient Data", bundle: .module), detail: String(localized: "Only your personal delivery stats are tracked.", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "person.fill.questionmark", tint: .storkOrangeInk, title: String(localized: "No Patient Data", bundle: .module), detail: String(localized: "Only your personal delivery stats are tracked.", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "building.2", tint: .storkPink, title: String(localized: "No Hospital Data", bundle: .module), detail: String(localized: "We don't store where deliveries occur.", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "building.2", tint: .storkPinkInk, title: String(localized: "No Hospital Data", bundle: .module), detail: String(localized: "We don't store where deliveries occur.", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "location.slash", tint: .storkPurple, title: String(localized: "No Tracking", bundle: .module), detail: String(localized: "Location is used only if you choose to add a weather snapshot while logging, and is never stored.", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "location.slash", tint: .storkPurpleInk, title: String(localized: "No Tracking", bundle: .module), detail: String(localized: "Location is used only if you choose to add a weather snapshot while logging, and is never stored.", bundle: .module), compact: compact)
                 OnboardingRowDivider()
                 OnboardingFeatureRow(icon: "checkmark.shield.fill", tint: .green, title: String(localized: "HIPAA-Conscious", bundle: .module), detail: String(localized: "Designed so you never enter protected health information.", bundle: .module), compact: compact)
             }
@@ -125,13 +125,13 @@ struct OnboardingFeaturePage: View {
             }
         case .complete:
             OnboardingFeatureCard {
-                OnboardingFeatureRow(icon: "stethoscope", tint: .storkPink, title: String(localized: "Track your deliveries", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "stethoscope", tint: .storkPinkInk, title: String(localized: "Track your deliveries", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "icloud.fill", tint: .storkBlue, title: String(localized: "Sync across devices", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "icloud.fill", tint: .storkBlueInk, title: String(localized: "Sync across devices", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "chart.line.uptrend.xyaxis", tint: .storkPurple, title: String(localized: "View trends over time", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "chart.line.uptrend.xyaxis", tint: .storkPurpleInk, title: String(localized: "View trends over time", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "square.grid.3x3.fill", tint: .storkOrange, title: String(localized: "Fill your Delivery Jar", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "square.grid.3x3.fill", tint: .storkOrangeInk, title: String(localized: "Fill your Delivery Jar", bundle: .module), compact: compact)
             }
         }
     }
@@ -158,7 +158,7 @@ struct OnboardingFeaturePage: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(Color.storkPurple)
+                .foregroundStyle(Color.storkPurpleInk)
             }
         }
     }

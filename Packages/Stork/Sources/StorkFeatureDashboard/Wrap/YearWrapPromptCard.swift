@@ -20,7 +20,7 @@ struct YearWrapPromptCard: View {
         HStack(alignment: .center, spacing: 14) {
             Image(systemName: "sparkles")
                 .font(.system(size: 30))
-                .foregroundStyle(LinearGradient(colors: [.storkPink, .storkPurple], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .foregroundStyle(LinearGradient(colors: [.storkPinkInk, .storkPurpleInk], startPoint: .topLeading, endPoint: .bottomTrailing))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Your Year in Births", bundle: .module).font(.headline)
@@ -35,7 +35,7 @@ struct YearWrapPromptCard: View {
                 Text("View Wrap", bundle: .module).font(.subheadline.weight(.semibold))
             }
             .buttonStyle(.borderedProminent)
-            .tint(.storkBlue)
+            .tint(.storkBlueFill)
             .buttonBorderShape(.capsule)
         }
         .padding(16)

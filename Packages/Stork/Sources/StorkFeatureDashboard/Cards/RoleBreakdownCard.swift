@@ -16,7 +16,7 @@ struct RoleBreakdownCard: View {
     @AppStorage(AppStorageKeys.excludedBirthRoles) private var excludedRoles = ""
 
     var body: some View {
-        InsightCard(title: String(localized: "My Role", bundle: .module), systemImage: "person.2.badge.gearshape", accent: .storkPurple) {
+        InsightCard(title: String(localized: "My Role", bundle: .module), systemImage: "person.2.badge.gearshape", accent: .storkPurpleInk) {
             let counting = BirthRoleCounting(storedValue: excludedRoles)
             let stats = DeliveryStatistics.roleBreakdown(deliveries: deliveries)
             let headline = DeliveryStatistics.totals(deliveries: deliveries, counting: counting)

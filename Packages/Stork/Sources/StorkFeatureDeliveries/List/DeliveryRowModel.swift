@@ -109,13 +109,14 @@ final class DeliveryRowModel {
     }
 
     private static func computeGradientColors(male: Int, female: Int, loss: Int) -> [Color] {
-        var colors = Array(repeating: Color.storkBlue, count: male)
-            + Array(repeating: Color.storkPink, count: female)
-            + Array(repeating: Color.storkPurple, count: loss)
+        // Fill variants: white text sits on this gradient, so each end clears 4.5:1.
+        var colors = Array(repeating: Color.storkBlueFill, count: male)
+            + Array(repeating: Color.storkPinkFill, count: female)
+            + Array(repeating: Color.storkPurpleFill, count: loss)
         if colors.count == 1, let only = colors.first {
-            colors = [only, only.opacity(0.8)]
+            colors = [only, only.mix(with: .black, by: 0.12)]
         } else if colors.isEmpty {
-            colors = [.gray.opacity(0.7), .gray.opacity(0.5)]
+            colors = [Color(white: 0.38), Color(white: 0.30)]
         }
         return colors
     }

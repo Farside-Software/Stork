@@ -34,7 +34,7 @@ struct JarShareCardView: View {
         let summary = summary
         VStack(spacing: 16) {
             HStack {
-                Image(systemName: "circle.hexagongrid.fill").font(.title2).foregroundStyle(Color.storkBlue)
+                Image(systemName: "circle.hexagongrid.fill").font(.title2).foregroundStyle(Color.storkBlueInk)
                 Text(monthTitle).font(.headline).fontWeight(.semibold)
                 Spacer()
             }

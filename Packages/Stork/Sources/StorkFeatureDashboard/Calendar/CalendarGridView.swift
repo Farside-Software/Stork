@@ -91,6 +91,25 @@ struct CalendarGridView: View {
     }
 }
 
+/// A small calendar marker whose shape, as well as its colour, says what it stands for.
+private struct DeliveryMarker: View {
+    enum Shape { case circle, diamond, square, pill }
+    let shape: Shape
+    let style: AnyShapeStyle
+
+    var body: some View {
+        Group {
+            switch shape {
+            case .circle: Circle().fill(style).frame(width: 7, height: 7)
+            case .diamond: RoundedRectangle(cornerRadius: 1).fill(style).frame(width: 6, height: 6).rotationEffect(.degrees(45))
+            case .square: RoundedRectangle(cornerRadius: 1).fill(style).frame(width: 6, height: 6)
+            case .pill: Capsule().fill(style).frame(width: 11, height: 6)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 private struct DayCell: View {
     let date: Date
     let isSelected: Bool
@@ -104,7 +123,7 @@ private struct DayCell: View {
 
     private var heatFill: Color? {
         guard let heatIntensity, heatIntensity > 0, !isSelected else { return nil }
-        return Color.storkPurple.opacity(heatIntensity * 0.85)
+        return Color.storkPurple.opacity(heatIntensity * 0.75)
     }
 
     var body: some View {
@@ -113,13 +132,13 @@ private struct DayCell: View {
                 Text("\(calendar.component(.day, from: date))", bundle: .module)
                     .font(.body)
                     .fontWeight(isToday ? .bold : .regular)
-                    .foregroundStyle(isSelected || (heatIntensity ?? 0) > 0.6 ? .white : (isToday ? .storkPurple : .primary))
+                    .foregroundStyle(isSelected ? .white : (isToday ? .storkPurpleInk : .primary))
 
                 if heatIntensity != nil {
                     if !deliveriesForDay.isEmpty {
                         Text("\(deliveriesForDay.count)", bundle: .module)
                             .font(.system(size: 9, weight: .semibold))
-                            .foregroundStyle(isSelected || (heatIntensity ?? 0) > 0.6 ? .white.opacity(0.9) : .secondary)
+                            .foregroundStyle(isSelected ? .white : .primary)
                             .frame(height: 6)
                     } else {
                         Color.clear.frame(height: 6)
@@ -127,7 +146,7 @@ private struct DayCell: View {
                 } else if !deliveriesForDay.isEmpty {
                     HStack(spacing: 2) {
                         ForEach(deliveriesForDay.prefix(3).indices, id: \.self) { index in
-                            Circle().fill(dotStyle(for: deliveriesForDay[index])).frame(width: 6, height: 6)
+                            DeliveryMarker(shape: markerShape(for: deliveriesForDay[index]), style: dotStyle(for: deliveriesForDay[index]))
                         }
                         if deliveriesForDay.count > 3 {
                             Text("+", bundle: .module).font(.system(size: 8)).foregroundStyle(.secondary)
@@ -139,7 +158,7 @@ private struct DayCell: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 44)
-            .background(RoundedRectangle(cornerRadius: 8).fill(isSelected ? Color.storkPurple : (heatFill ?? Color.clear)))
+            .background(RoundedRectangle(cornerRadius: 8).fill(isSelected ? Color.storkPurpleFill : (heatFill ?? Color.clear)))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)
@@ -158,6 +177,30 @@ private struct DayCell: View {
         return AnyShapeStyle(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
     }
 
+    /// The colour dots are also told apart by shape, so sex is not carried by colour alone:
+    /// circle = boys, diamond = girls, square = loss, a wider pill when a delivery has more than one.
+    private func markerShape(for delivery: Delivery) -> DeliveryMarker.Shape {
+        let babies = delivery.babies ?? []
+        let kinds = Set(babies.map(\.sex))
+        guard kinds.count == 1, let only = kinds.first else { return babies.isEmpty ? .circle : .pill }
+        switch only {
+        case .male: return .circle
+        case .female: return .diamond
+        case .loss: return .square
+        }
+    }
+
+    /// "2 boys, 1 girl" for a day's deliveries, so VoiceOver gets what the dot colours show.
+    private var sexSummary: String {
+        let babies = deliveriesForDay.flatMap { $0.babies ?? [] }
+        var parts: [String] = []
+        let boys = babies.count { $0.sex == .male }, girls = babies.count { $0.sex == .female }, losses = babies.count { $0.sex == .loss }
+        if boys > 0 { parts.append(String(localized: "^[\(boys) boy](inflect: true)", bundle: .module)) }
+        if girls > 0 { parts.append(String(localized: "^[\(girls) girl](inflect: true)", bundle: .module)) }
+        if losses > 0 { parts.append(String(localized: "^[\(losses) loss](inflect: true)", bundle: .module)) }
+        return parts.joined(separator: ", ")
+    }
+
     private var accessibilityLabel: String {
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = .medium
@@ -167,7 +210,8 @@ private struct DayCell: View {
         let babyCount = deliveriesForDay.reduce(0) { $0 + ($1.babies?.count ?? $1.babyCount) }
         let deliveryPart = deliveriesForDay.count == 1 ? String(localized: "1 delivery", bundle: .module) : String(localized: "\(deliveriesForDay.count) deliveries", bundle: .module)
         let babyPart = babyCount == 1 ? String(localized: "1 baby", bundle: .module) : String(localized: "\(babyCount) babies", bundle: .module)
-        return "\(dateString), \(deliveryPart), \(babyPart)"
+        let sexPart = sexSummary
+        return sexPart.isEmpty ? "\(dateString), \(deliveryPart), \(babyPart)" : "\(dateString), \(deliveryPart), \(babyPart): \(sexPart)"
     }
 }
 #endif
