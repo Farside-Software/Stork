@@ -138,6 +138,11 @@ final class MarbleScene: SKScene {
     private func drop(_ marbles: [JarMarble]) {
         // Keep multiple-birth siblings adjacent so they spawn next to each other and link.
         let ordered = marbles.sorted { ($0.linkID?.uuidString ?? $0.id.uuidString) < ($1.linkID?.uuidString ?? $1.id.uuidString) }
+        // Reduce Motion: no falling and no stagger, the marbles simply appear, settled.
+        if StorkMotion.isReduced {
+            for marble in ordered { spawn(marble) }
+            return
+        }
         var actions: [SKAction] = []
         for marble in ordered {
             actions.append(.run { [weak self] in self?.spawn(marble) })
@@ -171,12 +176,13 @@ final class MarbleScene: SKScene {
         } else {
             x = CGFloat.random(in: radius...(size.width - radius))
         }
+        let reduceMotion = StorkMotion.isReduced
         let node = SKShapeNode(circleOfRadius: radius)
         node.fillColor = color.withAlphaComponent(0.82)
         node.strokeColor = color.withAlphaComponent(0.85)
         node.lineWidth = 1
         node.name = "marble"
-        node.position = CGPoint(x: x, y: spawnY)
+        node.position = reduceMotion ? settledPosition(index: nodesByID.count, radius: radius) : CGPoint(x: x, y: spawnY)
         node.zPosition = 1
         node.userData = ["category": marble.category.rawValue]
         // C-section marbles carry a small light core.
@@ -193,6 +199,8 @@ final class MarbleScene: SKScene {
         body.friction = 0.6
         body.linearDamping = 0.4
         body.angularDamping = 0.4
+        // Reduce Motion: marbles are placed where they would rest and do not move.
+        body.isDynamic = !reduceMotion
         node.physicsBody = body
         addChild(node)
         nodesByID[marble.id] = node
@@ -213,6 +221,20 @@ final class MarbleScene: SKScene {
             lastSpawnedByLink[linkID] = node
             lastSpawnedIDByLink[linkID] = marble.id
         }
+    }
+
+    /// Where the `index`-th marble rests when Reduce Motion is on: a tight staggered pile
+    /// filled from the bottom of the jar up, so nothing has to fall or settle on screen.
+    private func settledPosition(index: Int, radius: CGFloat) -> CGPoint {
+        let spacing = radius * 2 + 1
+        let inset: CGFloat = 8
+        let columns = max(1, Int((size.width - 2 * inset - radius) / spacing))
+        let row = index / columns
+        let column = index % columns
+        let stagger: CGFloat = row.isMultiple(of: 2) ? 0 : radius
+        let x = inset + radius + CGFloat(column) * spacing + stagger
+        let y = inset + radius + CGFloat(row) * spacing * 0.87
+        return CGPoint(x: min(x, size.width - radius - inset), y: min(y, size.height - radius))
     }
 
     /// Keeps each twin "string" drawn between its two marbles.
@@ -238,6 +260,8 @@ final class MarbleScene: SKScene {
     }
 
     private func blast(at point: CGPoint, strength: CGFloat = 3.5, radius: CGFloat = 140) {
+        // Reduce Motion: touching the jar does not scatter the marbles.
+        guard !StorkMotion.isReduced else { return }
         enumerateChildNodes(withName: "marble") { node, _ in
             guard let body = node.physicsBody else { return }
             let dx = node.position.x - point.x

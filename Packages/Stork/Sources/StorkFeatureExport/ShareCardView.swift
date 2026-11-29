@@ -111,7 +111,7 @@ struct ShareCardView: View {
                                     .foregroundStyle(.white).frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.borderedProminent)
-                            .tint(.storkBlue)
+                            .tint(.storkBlueFill)
                             .padding(.top, 8)
                         } else {
                             ShareLink(item: Image(uiImage: image), preview: SharePreview("Stork Statistics", image: Image(uiImage: image))) {
@@ -119,7 +119,7 @@ struct ShareCardView: View {
                                     .foregroundStyle(.white).frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.borderedProminent)
-                            .tint(.storkBlue)
+                            .tint(.storkBlueFill)
                             .padding(.top, 8)
                         }
                     }

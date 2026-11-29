@@ -173,7 +173,8 @@ public struct JarView: View {
         isVisible = nowVisible
         scene.isPaused = !nowVisible
         if nowVisible {
-            if !isMotionActive {
+            // Reduce Motion: the jar does not follow the device's tilt.
+            if !isMotionActive && !StorkMotion.isReduced {
                 isMotionActive = true
                 tilt.start { x in
                     let horizontalG = max(-0.5, min(0.5, x))

@@ -12,7 +12,7 @@ struct YearOverYearCard: View {
     let deliveries: [Delivery]
 
     var body: some View {
-        InsightCard(title: String(localized: "Year over Year", bundle: .module), systemImage: "chart.line.uptrend.xyaxis", accent: .storkBlue) {
+        InsightCard(title: String(localized: "Year over Year", bundle: .module), systemImage: "chart.line.uptrend.xyaxis", accent: .storkBlueInk) {
             let stats = DeliveryStatistics.yearOverYearStats(deliveries: deliveries)
             VStack(alignment: .leading, spacing: 12) {
                 if stats.currentYearDeliveries > 0 || stats.previousYearDeliveries > 0 {
@@ -20,13 +20,13 @@ struct YearOverYearCard: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: String(stats.currentYear)).font(.caption).foregroundStyle(.secondary)
                             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                                Text("\(stats.currentYearDeliveries)", bundle: .module).font(.title.bold()).foregroundStyle(.storkBlue)
+                                Text("\(stats.currentYearDeliveries)", bundle: .module).font(.title.bold()).foregroundStyle(.storkBlueInk)
                                 Text("deliveries", bundle: .module).font(.caption).foregroundStyle(.secondary)
                             }
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
-                            Text("\(stats.currentYearBabies)", bundle: .module).font(.title2.bold()).foregroundStyle(.storkPink)
+                            Text("\(stats.currentYearBabies)", bundle: .module).font(.title2.bold()).foregroundStyle(.storkPinkInk)
                             Text("babies", bundle: .module).font(.caption).foregroundStyle(.secondary)
                         }
                     }

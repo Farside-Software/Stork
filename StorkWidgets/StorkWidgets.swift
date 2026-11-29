@@ -76,7 +76,7 @@ struct ProLockedWidgetView: View {
                 }
             default:
                 VStack(spacing: 8) {
-                    Image(systemName: "lock.fill").font(.title).foregroundStyle(.storkPurple)
+                    Image(systemName: "lock.fill").font(.title).foregroundStyle(.storkPurpleInk)
                     Text("Stork Pro").font(.headline)
                     Text("Unlock interactive widgets in Stork").font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
@@ -149,7 +149,7 @@ struct DeliveriesWeekView: View {
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .privacySensitive()
-                .foregroundStyle(.storkOrange)
+                .foregroundStyle(.storkOrangeInk)
             Text(WeekMath.formattedWeekString(entry.week))
                 .font(.caption2)
                 .lineLimit(1)

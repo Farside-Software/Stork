@@ -255,7 +255,7 @@ struct RolesPage: View {
             Section {
                 ForEach(BirthRole.allCases) { role in
                     Toggle(isOn: binding(for: role)) { Label(role.displayName, systemImage: role.systemImage) }
-                        .tint(.storkPurple)
+                        .tint(.storkPurpleInk)
                 }
             } footer: {
                 Text("Choose which roles count toward your headline birth total. Deliveries with no role recorded always count. Every delivery stays in your history either way.", bundle: .module)

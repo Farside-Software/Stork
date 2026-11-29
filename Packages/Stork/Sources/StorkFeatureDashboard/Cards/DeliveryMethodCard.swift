@@ -12,7 +12,7 @@ struct DeliveryMethodCard: View {
     let deliveries: [Delivery]
 
     var body: some View {
-        InsightCard(title: String(localized: "Delivery Method", bundle: .module), systemImage: "hands.and.sparkles.fill", accent: .storkBlue) {
+        InsightCard(title: String(localized: "Delivery Method", bundle: .module), systemImage: "hands.and.sparkles.fill", accent: .storkBlueInk) {
             let stats = DeliveryStatistics.deliveryMethodStats(deliveries: deliveries)
             VStack(alignment: .leading, spacing: 12) {
                 if stats.total > 0 {

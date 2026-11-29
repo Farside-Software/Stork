@@ -22,7 +22,7 @@ public final class StatusCenter {
     /// Shows an already-localized status line for `duration` seconds.
     public func show(_ message: String, duration: TimeInterval = 3.0) {
         dismissTask?.cancel()
-        withAnimation(.easeInOut(duration: 0.2)) { self.message = message }
+        StorkMotion.withAnimation(.easeInOut(duration: 0.2)) { self.message = message }
         // A subtitle change is not announced on its own.
         AccessibilityNotification.Announcement(message).post()
         dismissTask = Task { [weak self] in
@@ -33,7 +33,7 @@ public final class StatusCenter {
 
     public func dismiss() {
         dismissTask?.cancel()
-        withAnimation(.easeInOut(duration: 0.2)) { message = nil }
+        StorkMotion.withAnimation(.easeInOut(duration: 0.2)) { message = nil }
     }
 }
 

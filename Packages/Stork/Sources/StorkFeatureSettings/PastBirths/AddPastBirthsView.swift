@@ -28,7 +28,7 @@ struct AddPastBirthsView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button { save() } label: { Label(String(localized: "Add", bundle: .module), systemImage: "plus") }
                     .buttonStyle(.borderedProminent)
-                    .tint(.storkBlue)
+                    .tint(.storkBlueFill)
                     .disabled(!model.canSave)
             }
             ToolbarItemGroup(placement: .keyboard) {
@@ -143,7 +143,7 @@ struct AddPastBirthsView: View {
                     Text("Enter a number of births to see the total.", bundle: .module)
                 }
             } icon: {
-                Image(systemName: "sparkles").foregroundStyle(.storkPurple)
+                Image(systemName: "sparkles").foregroundStyle(.storkPurpleInk)
             }
         } footer: {
             if model.lastError != nil {

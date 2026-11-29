@@ -24,7 +24,7 @@ struct StorkTipViewStyle: TipViewStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .top, spacing: 12) {
             configuration.image?
-                .foregroundStyle(.storkBlue)
+                .foregroundStyle(.storkBlueInk)
                 .font(.title2)
             VStack(alignment: .leading, spacing: 4) {
                 configuration.title.font(.headline)
@@ -67,7 +67,7 @@ public struct AddDeliveryToolbarButton: View {
                     .bold()
             }
             .buttonStyle(.borderedProminent)
-            .tint(.storkBlue)
+            .tint(.storkBlueFill)
             .labelStyle(.titleAndIcon)
             .accessibilityIdentifier("addEntryButton")
             .keyboardShortcut("n", modifiers: .command)

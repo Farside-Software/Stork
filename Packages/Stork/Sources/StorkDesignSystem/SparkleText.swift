@@ -8,6 +8,7 @@
 import SwiftUI
 
 public struct SparkleText: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let text: String
 
     public init(text: String) {
@@ -15,6 +16,19 @@ public struct SparkleText: View {
     }
 
     public var body: some View {
+        // Reduce Motion: a plain title, no sweeping highlight.
+        if reduceMotion {
+            Text(text)
+                .font(.title2)
+                .bold()
+                .foregroundStyle(.secondary)
+                .padding()
+        } else {
+            sparkling
+        }
+    }
+
+    private var sparkling: some View {
         TimelineView(.animation) { timeline in
             let percent = CGFloat(timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1))
             Text(text)

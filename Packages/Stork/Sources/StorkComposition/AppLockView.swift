@@ -28,7 +28,7 @@ struct AppLockView: View {
                         Label(String(localized: "Unlock", bundle: .module), systemImage: "faceid")
                             .font(.headline).padding(.horizontal, 12)
                     }
-                    .buttonStyle(.borderedProminent).tint(.storkBlue).controlSize(.large)
+                    .buttonStyle(.borderedProminent).tint(.storkBlueFill).controlSize(.large)
                     .disabled(lock.isAuthenticating)
                     if lock.lastFailure == .failed {
                         Text("That did not work. Try again.", bundle: .module).font(.footnote).foregroundStyle(.secondary)

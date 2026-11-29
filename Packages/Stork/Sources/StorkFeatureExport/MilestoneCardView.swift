@@ -21,7 +21,7 @@ struct MilestoneCardView: View {
             Text(prefixText).font(.title3).foregroundStyle(.secondary)
             Text("\(count)", bundle: .module)
                 .font(.system(size: 72, weight: .bold, design: .rounded))
-                .foregroundStyle(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .leading, endPoint: .trailing))
+                .foregroundStyle(LinearGradient(colors: [.storkBlueInk, .storkPurpleInk], startPoint: .leading, endPoint: .trailing))
             Text(suffixText).font(.title3).foregroundStyle(.secondary)
             HStack(spacing: 8) {
                 StorkMark().frame(width: 28, height: 28)

@@ -54,7 +54,7 @@ struct DashboardCardOrderSheet: View {
         var body: some View {
             Section(String(localized: "Fixed Position", bundle: .module)) {
                 HStack(spacing: 12) {
-                    Image(systemName: "circle.hexagongrid.fill").font(.title2).foregroundStyle(.storkPink).frame(width: 32).accessibilityHidden(true)
+                    Image(systemName: "circle.hexagongrid.fill").font(.title2).foregroundStyle(.storkPinkInk).frame(width: 32).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Marble Jar", bundle: .module).font(.body)
                         Text("Always at top", bundle: .module).font(.caption).foregroundStyle(.secondary)
@@ -75,7 +75,7 @@ struct DashboardCardOrderSheet: View {
             Section {
                 ForEach(cardOrder) { card in
                     HStack(spacing: 12) {
-                        Image(systemName: card.systemImage).font(.title2).foregroundStyle(.storkBlue).frame(width: 32).accessibilityHidden(true)
+                        Image(systemName: card.systemImage).font(.title2).foregroundStyle(.storkBlueInk).frame(width: 32).accessibilityHidden(true)
                         Text(card.displayName).font(.body)
                         Spacer()
                         Image(systemName: "line.3.horizontal").foregroundStyle(.secondary).accessibilityHidden(true)

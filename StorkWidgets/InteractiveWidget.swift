@@ -127,7 +127,7 @@ struct InteractiveSmallView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
-                .background(.storkBlue)
+                .background(.storkBlueFill)
                 .foregroundStyle(.white)
                 .clipShape(Capsule())
             }
@@ -191,7 +191,7 @@ struct InteractiveMediumView: View {
                         .font(.caption2.bold())
                 }
                 .frame(width: 70, height: 70)
-                .background(.storkBlue)
+                .background(.storkBlueFill)
                 .foregroundStyle(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }

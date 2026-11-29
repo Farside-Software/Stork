@@ -11,9 +11,9 @@ import StorkCore
 public extension Sex {
     var color: Color {
         switch self {
-        case .male: .storkBlue
-        case .female: .storkPink
-        case .loss: .storkPurple
+        case .male: .storkBlueInk
+        case .female: .storkPinkInk
+        case .loss: .storkPurpleInk
         }
     }
 }

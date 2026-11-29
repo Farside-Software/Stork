@@ -207,12 +207,12 @@ private struct IntroPage: View {
     var body: some View {
         VStack(spacing: 14) {
             Spacer(minLength: 0)
-            Image(systemName: "sparkles").font(.system(size: 36)).foregroundStyle(Color.storkPink).accessibilityHidden(true)
+            Image(systemName: "sparkles").font(.system(size: 36)).foregroundStyle(Color.storkPinkInk).accessibilityHidden(true)
             Text("Your Year in Births", bundle: .module)
                 .font(.system(.headline, design: .rounded)).foregroundStyle(.secondary)
             Text(verbatim: String(stats.year))
                 .font(.system(size: 76, weight: .heavy, design: .rounded))
-                .foregroundStyle(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .leading, endPoint: .trailing))
+                .foregroundStyle(LinearGradient(colors: [.storkBlueInk, .storkPurpleInk], startPoint: .leading, endPoint: .trailing))
             Text("^[\(stats.babies) baby](inflect: true)", bundle: .module)
                 .font(.system(size: 40, weight: .bold, design: .rounded))
                 .minimumScaleFactor(0.6)
@@ -251,10 +251,10 @@ private struct ArrivalsPage: View {
                 .frame(height: 170)
                 .accessibilityHidden(true)
             VStack(spacing: 10) {
-                StatTile(color: .storkBlue, text: Text("^[\(stats.boys) boy](inflect: true)", bundle: .module))
-                StatTile(color: .storkPink, text: Text("^[\(stats.girls) girl](inflect: true)", bundle: .module))
+                StatTile(color: .storkBlueInk, text: Text("^[\(stats.boys) boy](inflect: true)", bundle: .module))
+                StatTile(color: .storkPinkInk, text: Text("^[\(stats.girls) girl](inflect: true)", bundle: .module))
                 if stats.nurseCatches > 0 {
-                    StatTile(color: .storkOrange, text: Text("^[\(stats.nurseCatches) nurse catch](inflect: true)", bundle: .module))
+                    StatTile(color: .storkOrangeInk, text: Text("^[\(stats.nurseCatches) nurse catch](inflect: true)", bundle: .module))
                 }
                 if stats.multipleSets > 0 {
                     StatTile(color: .secondary, text: Text("^[\(stats.multipleSets) multiple birth](inflect: true)", bundle: .module))
@@ -337,7 +337,7 @@ private struct FactRow: View {
     let detail: Text?
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: icon).foregroundStyle(Color.storkOrange).frame(width: 26).accessibilityHidden(true)
+            Image(systemName: icon).foregroundStyle(Color.storkOrangeInk).frame(width: 26).accessibilityHidden(true)
             label.font(.subheadline).foregroundStyle(.secondary)
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 0) {
@@ -381,8 +381,8 @@ private struct ComparisonPage: View {
             VStack(spacing: 22) {
                 PageTitle(text: Text("Compared with \(previous)", bundle: .module))
                 HStack(spacing: 14) {
-                    column(year: previous, babies: c.babies, tint: .storkBlue.opacity(0.6))
-                    column(year: String(stats.year), babies: stats.babies, tint: .storkPink)
+                    column(year: previous, babies: c.babies, tint: .storkBlueInk.opacity(0.6))
+                    column(year: String(stats.year), babies: stats.babies, tint: .storkPinkInk)
                 }
                 Group {
                     if c.babyChange == 0 {
@@ -475,7 +475,7 @@ private struct WrapShareControls: View {
                     .font(.headline).frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(.storkBlue)
+            .tint(.storkBlueFill)
             .controlSize(.large)
 
             Text("The image has no names and no patient information.", bundle: .module)

@@ -17,6 +17,7 @@ public struct MilestoneCelebrationView: View {
 
     @State private var showContent = false
     @State private var layout = LayoutProbe()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var confettiPieces: [ConfettiPiece] = []
 
     private let confettiColors: [Color] = [.storkBlue, .storkPink, .storkPurple, .storkOrange, .yellow, .green]
@@ -51,7 +52,7 @@ public struct MilestoneCelebrationView: View {
                         .padding(32)
                         .frame(maxWidth: 340)
                         .frame(width: widths.trailing)
-                        .scaleEffect(showContent ? 1.0 : 0.8)
+                        .scaleEffect(reduceMotion || showContent ? 1.0 : 0.8)
                         .opacity(showContent ? 1 : 0)
                 }
             } else {
@@ -68,7 +69,7 @@ public struct MilestoneCelebrationView: View {
             Image(systemName: "star.fill")
                 .font(.system(size: 60)).foregroundStyle(.yellow)
                 .shadow(color: .yellow.opacity(0.6), radius: 20)
-                .scaleEffect(showContent ? 1.0 : 0.3)
+                .scaleEffect(reduceMotion || showContent ? 1.0 : 0.3)
                 .rotationEffect(.degrees(showContent ? 0 : -30))
                 .accessibilityHidden(true)
 
@@ -76,7 +77,7 @@ public struct MilestoneCelebrationView: View {
                 Text(prefixText).font(.title3).foregroundStyle(.secondary)
                 Text("\(milestone.count)", bundle: .module)
                     .font(.system(size: 72, weight: .bold, design: .rounded))
-                    .foregroundStyle(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .leading, endPoint: .trailing))
+                    .foregroundStyle(LinearGradient(colors: [.storkBlueInk, .storkPurpleInk], startPoint: .leading, endPoint: .trailing))
                 Text(suffixText).font(.title3).foregroundStyle(.secondary)
             }
             .opacity(showContent ? 1 : 0)
@@ -96,7 +97,7 @@ public struct MilestoneCelebrationView: View {
                 .strokeBorder(LinearGradient(colors: [.white.opacity(0.3), .clear], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 2)
         )
         .shadow(color: .black.opacity(0.3), radius: 30, x: 0, y: 20)
-        .scaleEffect(showContent ? 1.0 : 0.8)
+        .scaleEffect(reduceMotion || showContent ? 1.0 : 0.8)
         .opacity(showContent ? 1 : 0)
     }
 
@@ -107,7 +108,7 @@ public struct MilestoneCelebrationView: View {
             } label: {
                 Label(String(localized: "Share Achievement", bundle: .module), systemImage: "square.and.arrow.up")
                     .font(.headline).foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, 14)
-                    .background(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .leading, endPoint: .trailing))
+                    .background(LinearGradient(colors: [.storkBlueFill, .storkPurpleFill], startPoint: .leading, endPoint: .trailing))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             Button {
@@ -138,19 +139,20 @@ public struct MilestoneCelebrationView: View {
     }
 
     private func startAnimations() {
-        confettiPieces = (0..<100).map { _ in
+        // Reduce Motion: no confetti, the card just fades in.
+        confettiPieces = reduceMotion ? [] : (0..<100).map { _ in
             ConfettiPiece(color: confettiColors.randomElement() ?? .storkBlue,
                           startX: CGFloat.random(in: 0...1), startY: CGFloat.random(in: -0.3...0),
                           rotation: Double.random(in: 0...360), scale: CGFloat.random(in: 0.5...1.2))
         }
-        withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) { showContent = true }
+        StorkMotion.withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) { showContent = true }
         Haptics.heavyImpact()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { Haptics.mediumImpact() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { Haptics.lightImpact() }
     }
 
     private func dismissWithAnimation() {
-        withAnimation(.easeIn(duration: 0.2)) { showContent = false }
+        StorkMotion.withAnimation(.easeIn(duration: 0.2)) { showContent = false }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { onDismiss() }
     }
 }
@@ -180,7 +182,7 @@ struct ConfettiPieceView: View {
                 .position(x: size.width * (animate ? piece.endX : piece.startX), y: size.height * (animate ? piece.endY : piece.startY))
                 .opacity(animate ? 0 : 1)
                 .onAppear {
-                    withAnimation(.easeOut(duration: Double.random(in: 2.5...4.0)).delay(Double.random(in: 0...0.3))) {
+                    StorkMotion.withAnimation(.easeOut(duration: Double.random(in: 2.5...4.0)).delay(Double.random(in: 0...0.3))) {
                         animate = true
                     }
                 }

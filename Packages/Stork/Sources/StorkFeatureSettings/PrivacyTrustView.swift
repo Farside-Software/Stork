@@ -45,7 +45,7 @@ struct PrivacyTrustView: View {
     private func point(_ symbol: String, _ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
-                .font(.title3).foregroundStyle(.storkPurple).frame(width: 28)
+                .font(.title3).foregroundStyle(.storkPurpleInk).frame(width: 28)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title, bundle: .module).font(.headline)

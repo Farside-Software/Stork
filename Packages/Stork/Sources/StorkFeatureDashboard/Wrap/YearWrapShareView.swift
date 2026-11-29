@@ -35,12 +35,12 @@ struct YearWrapShareView: View {
             VStack(spacing: isStory ? 2 : 0) {
                 Text("My Year in Births", bundle: .module)
                     .font(.system(size: isStory ? 15 : 12, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Color.storkPurple)
+                    .foregroundStyle(Color.storkPurpleInk)
                     .textCase(.uppercase)
                     .tracking(1.2)
                 Text(verbatim: String(stats.year))
                     .font(.system(size: isStory ? 64 : 40, weight: .heavy, design: .rounded))
-                    .foregroundStyle(LinearGradient(colors: [.storkBlue, .storkPurple], startPoint: .leading, endPoint: .trailing))
+                    .foregroundStyle(LinearGradient(colors: [.storkBlueInk, .storkPurpleInk], startPoint: .leading, endPoint: .trailing))
             }
 
             VStack(spacing: 0) {
@@ -58,10 +58,10 @@ struct YearWrapShareView: View {
                 .accessibilityHidden(true)
 
             FlowLayout(spacing: 6) {
-                chip(color: .storkBlue, text: Text("^[\(stats.boys) boy](inflect: true)", bundle: .module))
-                chip(color: .storkPink, text: Text("^[\(stats.girls) girl](inflect: true)", bundle: .module))
+                chip(color: .storkBlueInk, text: Text("^[\(stats.boys) boy](inflect: true)", bundle: .module))
+                chip(color: .storkPinkInk, text: Text("^[\(stats.girls) girl](inflect: true)", bundle: .module))
                 if stats.nurseCatches > 0 {
-                    chip(color: .storkOrange, text: Text("^[\(stats.nurseCatches) nurse catch](inflect: true)", bundle: .module))
+                    chip(color: .storkOrangeInk, text: Text("^[\(stats.nurseCatches) nurse catch](inflect: true)", bundle: .module))
                 }
                 if stats.multipleSets > 0 {
                     chip(color: .secondary, text: Text("^[\(stats.multipleSets) multiple birth](inflect: true)", bundle: .module))

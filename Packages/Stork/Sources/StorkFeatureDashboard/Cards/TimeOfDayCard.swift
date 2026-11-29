@@ -12,7 +12,7 @@ struct TimeOfDayCard: View {
     let deliveries: [Delivery]
 
     var body: some View {
-        InsightCard(title: String(localized: "Time of Day", bundle: .module), systemImage: "clock.fill", accent: .storkPurple) {
+        InsightCard(title: String(localized: "Time of Day", bundle: .module), systemImage: "clock.fill", accent: .storkPurpleInk) {
             let stats = DeliveryStatistics.timeOfDayStats(deliveries: deliveries)
             VStack(alignment: .leading, spacing: 12) {
                 if stats.total > 0 {
@@ -20,7 +20,7 @@ struct TimeOfDayCard: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Peak Hour", bundle: .module).font(.caption).foregroundStyle(.secondary)
-                                Text(formatHour(peakHour)).font(.title2.bold()).foregroundStyle(.storkPurple)
+                                Text(formatHour(peakHour)).font(.title2.bold()).foregroundStyle(.storkPurpleInk)
                             }
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {

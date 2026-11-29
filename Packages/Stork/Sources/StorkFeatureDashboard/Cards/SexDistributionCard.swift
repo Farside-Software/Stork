@@ -13,13 +13,13 @@ struct SexDistributionCard: View {
     let deliveries: [Delivery]
 
     var body: some View {
-        InsightCard(title: String(localized: "Sex Distribution", bundle: .module), systemImage: "chart.pie.fill", accent: .storkPurple) {
+        InsightCard(title: String(localized: "Sex Distribution", bundle: .module), systemImage: "chart.pie.fill", accent: .storkPurpleInk) {
             let stats = DeliveryStatistics.sexDistribution(deliveries: deliveries)
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 8) {
-                    SexPill(label: String(localized: "Male", bundle: .module), percentage: stats.malePercentage, color: .storkBlue)
-                    SexPill(label: String(localized: "Female", bundle: .module), percentage: stats.femalePercentage, color: .storkPink)
-                    SexPill(label: String(localized: "Loss", bundle: .module), percentage: stats.lossPercentage, color: .storkPurple)
+                    SexPill(label: String(localized: "Male", bundle: .module), percentage: stats.malePercentage, color: .storkBlueInk)
+                    SexPill(label: String(localized: "Female", bundle: .module), percentage: stats.femalePercentage, color: .storkPinkInk)
+                    SexPill(label: String(localized: "Loss", bundle: .module), percentage: stats.lossPercentage, color: .storkPurpleInk)
                 }
                 if stats.total > 0 {
                     ZStack {

@@ -45,7 +45,7 @@ struct CSVImportView: View {
             if model.preview != nil {
                 ToolbarItem(placement: .confirmationAction) {
                     Button { runImport() } label: { Label(String(localized: "Import", bundle: .module), systemImage: "square.and.arrow.down") }
-                        .buttonStyle(.borderedProminent).tint(.storkBlue)
+                        .buttonStyle(.borderedProminent).tint(.storkBlueFill)
                         .disabled(model.importableCount == 0)
                 }
             }
@@ -93,7 +93,7 @@ struct CSVImportView: View {
             Label {
                 Text("Stork never imports names or patient identifiers. Columns such as name, MRN or date of birth are dropped automatically, and so are notes that look like them.", bundle: .module)
             } icon: {
-                Image(systemName: "hand.raised.fill").foregroundStyle(.storkPurple)
+                Image(systemName: "hand.raised.fill").foregroundStyle(.storkPurpleInk)
             }
         }
     }
@@ -130,7 +130,7 @@ struct CSVImportView: View {
                     Toggle(isOn: $model.includeDuplicates) {
                         Text("Import duplicates anyway", bundle: .module)
                     }
-                    .tint(.storkPurple)
+                    .tint(.storkPurpleInk)
                 }
             }
             Button(role: .cancel) { model.reset() } label: {

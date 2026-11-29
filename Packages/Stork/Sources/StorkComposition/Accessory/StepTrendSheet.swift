@@ -39,7 +39,7 @@ struct StepTrendSheet: View {
                                 .foregroundStyle(LinearGradient(colors: [.storkPurple.opacity(0.35), .clear], startPoint: .top, endPoint: .bottom))
                                 .interpolationMethod(.catmullRom)
                             LineMark(x: .value("Day", entry.date, unit: .day), y: .value("Steps", entry.steps))
-                                .foregroundStyle(.storkPurple)
+                                .foregroundStyle(.storkPurpleInk)
                                 .interpolationMethod(.catmullRom)
                                 .symbol(Circle()).symbolSize(30)
                         }

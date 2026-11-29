@@ -100,13 +100,14 @@ public struct DeliveryDetailView: View {
             let male = babies.count { $0.sex == .male }
             let female = babies.count { $0.sex == .female }
             let loss = babies.count { $0.sex == .loss }
-            var colors = Array(repeating: Color.storkBlue, count: male)
-                + Array(repeating: Color.storkPink, count: female)
-                + Array(repeating: Color.storkPurple, count: loss)
+            // Fill variants: white text sits on this gradient, so each end clears 4.5:1.
+            var colors = Array(repeating: Color.storkBlueFill, count: male)
+                + Array(repeating: Color.storkPinkFill, count: female)
+                + Array(repeating: Color.storkPurpleFill, count: loss)
             if colors.count == 1, let only = colors.first {
-                colors = [only, only.opacity(0.8)]
+                colors = [only, only.mix(with: .black, by: 0.12)]
             } else if colors.isEmpty {
-                colors = [.gray.opacity(0.7), .gray.opacity(0.5)]
+                colors = [Color(white: 0.38), Color(white: 0.30)]
             }
             return colors
         }
@@ -115,18 +116,17 @@ public struct DeliveryDetailView: View {
             VStack(spacing: 12) {
                 ZStack {
                     LinearGradient(gradient: Gradient(colors: gradientColors), startPoint: .topLeading, endPoint: .bottomTrailing)
-                        .overlay(Rectangle().fill(.white.opacity(0.15)))
 
                     VStack(spacing: 8) {
                         Text(delivery.date.formatted(.dateTime.hour().minute()) + " - " + delivery.date.formatted(.dateTime.weekday(.wide)))
                             .font(.subheadline).fontWeight(.medium)
-                            .foregroundStyle(.white.opacity(0.9))
+                            .foregroundStyle(.white)
                         Text(delivery.date.formatted(.dateTime.month(.wide).day()))
                             .font(.system(size: 42, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                         Text(delivery.date.formatted(.dateTime.year()))
                             .font(.title3).fontWeight(.semibold)
-                            .foregroundStyle(.white.opacity(0.9))
+                            .foregroundStyle(.white)
                     }
                     .padding(.vertical, 32)
                     .accessibilityElement(children: .combine)
@@ -155,14 +155,14 @@ public struct DeliveryDetailView: View {
         var body: some View {
             HStack(spacing: 12) {
                 StatPill(icon: "figure.and.child.holdinghands", value: "\(babies.count)",
-                         label: babies.count == 1 ? String(localized: "Baby", bundle: .module) : String(localized: "Babies", bundle: .module), color: .storkBlue)
+                         label: babies.count == 1 ? String(localized: "Baby", bundle: .module) : String(localized: "Babies", bundle: .module), color: .storkBlueInk)
                 StatPill(icon: delivery.deliveryMethod.detailIcon, value: delivery.deliveryMethod.description,
                          label: String(localized: "Method", bundle: .module), color: delivery.deliveryMethod.accentColor)
                 StatPill(icon: "syringe.fill", value: delivery.epiduralUsed ? "Yes" : "No",
                          label: String(localized: "Epidural", bundle: .module), color: delivery.epiduralUsed ? .red : .secondary)
                 if let role = delivery.role {
                     StatPill(icon: role.systemImage, value: role.shortName,
-                             label: String(localized: "Role", bundle: .module), color: .storkPurple)
+                             label: String(localized: "Role", bundle: .module), color: .storkPurpleInk)
                 }
             }
             // All chips share the tallest one's height, so a value that wraps never makes them differ.
@@ -253,7 +253,7 @@ public struct DeliveryDetailView: View {
                 .accessibilityLabel(Text("Baby \(index), \(baby.sex.displayName), born at \(baby.birthday.formatted(.dateTime.hour().minute()))", bundle: .module))
 
                 HStack(spacing: 0) {
-                    Measurement(icon: "scalemass.fill", color: .storkOrange,
+                    Measurement(icon: "scalemass.fill", color: .storkOrangeInk,
                                 value: UnitConversion.weightDisplay(baby.weight, useMetric: useMetricUnits), label: String(localized: "Weight", bundle: .module))
                     Divider().frame(height: 50)
                     Measurement(icon: "ruler", color: .green,
@@ -267,13 +267,13 @@ public struct DeliveryDetailView: View {
                             Label(String(localized: "Nurse Catch", bundle: .module), systemImage: "stethoscope")
                                 .font(.caption).fontWeight(.medium).foregroundStyle(.white)
                                 .padding(.horizontal, 12).padding(.vertical, 6)
-                                .background(.red.gradient, in: Capsule())
+                                .background(Color(red: 0.75, green: 0.13, blue: 0.13), in: Capsule())
                         }
                         if baby.nicuStay {
                             Label(String(localized: "NICU Stay", bundle: .module), systemImage: "bed.double.fill")
                                 .font(.caption).fontWeight(.medium).foregroundStyle(.white)
                                 .padding(.horizontal, 12).padding(.vertical, 6)
-                                .background(.orange.gradient, in: Capsule())
+                                .background(Color.storkOrangeFill, in: Capsule())
                         }
                         Spacer()
                     }
@@ -310,7 +310,7 @@ public struct DeliveryDetailView: View {
 
         var body: some View {
             VStack(alignment: .leading, spacing: 12) {
-                SectionHeader(title: String(localized: "Weather", bundle: .module), icon: "cloud.sun.fill", color: .storkBlue)
+                SectionHeader(title: String(localized: "Weather", bundle: .module), icon: "cloud.sun.fill", color: .storkBlueInk)
                 HStack(spacing: 16) {
                     Image(systemName: weather.symbolName)
                         .symbolRenderingMode(.multicolor)
@@ -338,7 +338,7 @@ public struct DeliveryDetailView: View {
 
         var body: some View {
             VStack(alignment: .leading, spacing: 12) {
-                SectionHeader(title: String(localized: "Tags", bundle: .module), icon: "tag.fill", color: .storkPurple)
+                SectionHeader(title: String(localized: "Tags", bundle: .module), icon: "tag.fill", color: .storkPurpleInk)
                 FlowLayout(spacing: 8) {
                     ForEach(tags) { tag in TagChipView(tag: tag) }
                 }
@@ -355,7 +355,7 @@ public struct DeliveryDetailView: View {
 
         var body: some View {
             VStack(alignment: .leading, spacing: 12) {
-                SectionHeader(title: String(localized: "Notes", bundle: .module), icon: "note.text", color: .storkOrange)
+                SectionHeader(title: String(localized: "Notes", bundle: .module), icon: "note.text", color: .storkOrangeInk)
                 Text(notes)
                     .font(.body).foregroundStyle(.primary)
                     .frame(maxWidth: .infinity, alignment: .leading)

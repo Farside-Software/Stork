@@ -37,7 +37,7 @@ struct BabyRowView: View {
                     if baby.nicuStay {
                         Image(systemName: "cross.circle.fill")
                             .font(.caption2)
-                            .foregroundColor(.storkOrange)
+                            .foregroundColor(.storkOrangeInk)
                             .accessibilityLabel(Text("NICU stay", bundle: .module))
                     }
                     if baby.nurseCatch {
@@ -66,7 +66,7 @@ struct BabyRowView: View {
 
                 Button {
                     guard !isDeleting else { return }
-                    withAnimation(.easeInOut(duration: 0.18)) { isDeleting = true }
+                    StorkMotion.withAnimation(.easeInOut(duration: 0.18)) { isDeleting = true }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { onDelete() }
                 } label: {
                     Image(systemName: "trash.fill")
@@ -85,7 +85,7 @@ struct BabyRowView: View {
         .opacity(isDeleting ? 0 : 1)
         .offset(x: isDeleting ? 20 : 0)
         .scaleEffect(isDeleting ? 0.98 : 1)
-        .animation(.easeInOut(duration: 0.18), value: isDeleting)
+        .storkAnimation(.easeInOut(duration: 0.18), value: isDeleting)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(baby.sex.displayName) baby, \(UnitConversion.weightHeightSummary(weightOunces: baby.weight, heightInches: baby.height, useMetric: useMetricUnits))\(baby.nicuStay ? ", NICU stay" : "")\(baby.nurseCatch ? ", nurse catch" : "")")
     }

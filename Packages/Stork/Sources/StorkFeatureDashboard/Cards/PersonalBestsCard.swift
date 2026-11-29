@@ -12,7 +12,7 @@ struct PersonalBestsCard: View {
     let deliveries: [Delivery]
 
     var body: some View {
-        InsightCard(title: String(localized: "Personal Bests", bundle: .module), systemImage: "trophy.fill", accent: .storkOrange) {
+        InsightCard(title: String(localized: "Personal Bests", bundle: .module), systemImage: "trophy.fill", accent: .storkOrangeInk) {
             let stats = DeliveryStatistics.personalBests(deliveries: deliveries)
             VStack(alignment: .leading, spacing: 12) {
                 if stats.mostDeliveriesInDay != nil || stats.longestStreak > 0 {

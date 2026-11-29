@@ -240,8 +240,8 @@ public struct DeliveryEntryView: View {
                         }
                     }
                     .disabled(!model.canCaptureWeather || model.isCapturingWeather)
-                    .tint(.storkBlue)
-                    .listItemTint(.storkBlue)
+                    .tint(.storkBlueInk)
+                    .listItemTint(.storkBlueInk)
                     .hoverEffect(.highlight)
                 }
             } header: {
@@ -284,8 +284,8 @@ public struct DeliveryEntryView: View {
                 } label: {
                     Label(String(localized: "Add Baby", bundle: .module), systemImage: "plus")
                 }
-                .tint(.storkBlue)
-                .listItemTint(.storkBlue)
+                .tint(.storkBlueInk)
+                .listItemTint(.storkBlueInk)
                 .hoverEffect(.highlight)
             } header: {
                 Text("Babies", bundle: .module)
@@ -317,8 +317,8 @@ public struct DeliveryEntryView: View {
                 } label: {
                     Label(String(localized: "Add Tags", bundle: .module), systemImage: "tag")
                 }
-                .tint(.storkPurple)
-                .listItemTint(.storkPurple)
+                .tint(.storkPurpleInk)
+                .listItemTint(.storkPurpleInk)
                 .hoverEffect(.highlight)
             } header: {
                 Text("Tags", bundle: .module)

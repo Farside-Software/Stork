@@ -78,9 +78,15 @@ struct StatPillBackground: ViewModifier {
 }
 
 struct ShimmerModifier: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = -1
 
     func body(content: Content) -> some View {
+        // Reduce Motion: no sweeping highlight, the placeholder stays still.
+        if reduceMotion { content } else { shimmering(content) }
+    }
+
+    private func shimmering(_ content: Content) -> some View {
         content
             .overlay(
                 LinearGradient(

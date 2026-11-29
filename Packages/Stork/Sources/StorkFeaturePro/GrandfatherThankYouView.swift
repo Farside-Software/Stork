@@ -21,7 +21,7 @@ public struct GrandfatherThankYouView: View {
         VStack(spacing: 20) {
             Image(systemName: "heart.fill")
                 .font(.system(size: 56))
-                .foregroundStyle(LinearGradient(colors: [.storkPink, .storkPurple], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .foregroundStyle(LinearGradient(colors: [.storkPinkInk, .storkPurpleInk], startPoint: .topLeading, endPoint: .bottomTrailing))
                 .accessibilityHidden(true)
             Text("Thank you for supporting Stork", bundle: .module)
                 .font(.title2.bold())
@@ -38,7 +38,7 @@ public struct GrandfatherThankYouView: View {
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)
-            .tint(.storkPurple)
+            .tint(.storkPurpleFill)
         }
         .padding(28)
         .frame(maxWidth: 480)

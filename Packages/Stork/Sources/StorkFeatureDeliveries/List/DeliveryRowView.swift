@@ -39,7 +39,7 @@ struct DeliveryRowView: View {
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 8).padding(.vertical, 3)
-                            .background(Capsule().fill(.white.opacity(0.25)))
+                            .background(Capsule().fill(.black.opacity(0.2)))
                     }
                 }
 
@@ -56,7 +56,7 @@ struct DeliveryRowView: View {
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
-                        .background(Capsule().fill(.ultraThinMaterial).shadow(color: .black.opacity(0.1), radius: 2))
+                        .background(Capsule().fill(.black.opacity(0.22)))
                     }
 
                     Spacer()
@@ -71,7 +71,7 @@ struct DeliveryRowView: View {
             .padding(.horizontal, 8)
 
             Image(systemName: "chevron.right")
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(.white.opacity(0.85))
                 .fontWeight(.semibold)
         }
         .padding(.vertical, 10)
@@ -79,7 +79,6 @@ struct DeliveryRowView: View {
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .fill(LinearGradient(gradient: Gradient(colors: model.gradientColors), startPoint: .topLeading, endPoint: .bottomTrailing))
-                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(.white.opacity(0.15)))
         )
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .onChange(of: delivery.babyCount) { _, _ in model = DeliveryRowModel(delivery: delivery) }
@@ -125,7 +124,7 @@ struct DeliveryRowView: View {
                         }
                     }
                 }
-                .animation(.easeInOut(duration: 0.3), value: total)
+                .storkAnimation(.easeInOut(duration: 0.3), value: total)
                 .accessibilityLabel(Text("Sex distribution: \(model.maleCount) boys, \(model.femaleCount) girls, \(model.lossCount) losses", bundle: .module))
             }
         }
