@@ -79,7 +79,11 @@ public final class DeliveryEntryModel {
         // Anchor the upper bound to the moment the form opens. A bound re-reading `.now`
         // on every access drifts: a date clamped to it lands *outside* the very next
         // check, leaving `canFinish` stuck false.
+        #if DEBUG
+        let opened = DebugLaunchOptions.now ?? now   // -StorkDebugNow also dates new entries (app preview recording)
+        #else
         let opened = now
+        #endif
         self.dateUpperBound = opened
 
         if let delivery = existingDelivery {

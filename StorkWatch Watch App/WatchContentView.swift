@@ -13,7 +13,7 @@ import StorkServices
 struct WatchContentView: View {
     private let session: WatchSession
     @State private var model: WatchDeliveryModel
-    @State private var selectedTab: WatchTab = .today
+    @State private var selectedTab: WatchTab = UserDefaults.standard.string(forKey: "StorkWatchTab") == "add" ? .add : .today
 
     init(session: WatchSession) {
         self.session = session
@@ -38,8 +38,10 @@ struct WatchContentView: View {
             }
         }
         .task {
-            await session.healthManager.requestAuthorization()
-            session.healthManager.startObservingStepCount()
+            if !UserDefaults.standard.bool(forKey: "StorkSeedWrapSample") {
+                await session.healthManager.requestAuthorization()
+                session.healthManager.startObservingStepCount()
+            }
         }
         .task {
             // Local saves and CloudKit imports from the phone land on one stream.

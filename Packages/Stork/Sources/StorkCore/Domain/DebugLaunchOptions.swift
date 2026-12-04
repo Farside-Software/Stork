@@ -21,6 +21,7 @@
 //    -StorkJarMarbleScale 1.3       multiply the dashboard jar's marble size (fuller-looking jar for store shots)
 //    -StorkScrollToCard 1           scroll the stacked dashboard so this card (index in the card order) is at the top
 //    -StorkHideHealthPill 1         hide the Connect Health / step pill (store screenshots)
+//    -StorkJarDropDelay 1.2         delay the jar drop of a newly logged marble so it lands after the sheet closes (app previews)
 //    -StorkSettingsPush <name>      push a Settings screen on launch: privacy, pastbirths, export, addpast, csv, roles
 //
 
@@ -52,6 +53,7 @@ nonisolated public enum DebugLaunchOptions {
     public static var settingsPush: String? { defaults.string(forKey: "StorkSettingsPush") }
     public static var jarMarbleScale: CGFloat? { defaults.object(forKey: "StorkJarMarbleScale") == nil ? nil : CGFloat(defaults.double(forKey: "StorkJarMarbleScale")) }
     public static var scrollToCard: Int? { defaults.object(forKey: "StorkScrollToCard") == nil ? nil : defaults.integer(forKey: "StorkScrollToCard") }
+    public static var jarDropDelay: TimeInterval? { defaults.object(forKey: "StorkJarDropDelay") == nil ? nil : defaults.double(forKey: "StorkJarDropDelay") }
     public static var hideHealthPill: Bool { defaults.bool(forKey: "StorkHideHealthPill") }
     public static var forcePro: Bool { defaults.bool(forKey: "StorkDebugPro") }
     public static var exportWrapImages: Bool { defaults.bool(forKey: "StorkExportWrapImages") }
