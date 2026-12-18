@@ -167,28 +167,6 @@
         }
       }
     },
-    "Designed so you never enter protected health information." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diseñada para que nunca ingreses información médica protegida."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conçue pour que vous n'entriez jamais de renseignements médicaux protégés."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保護対象保健情報を入力することがないように設計されています。"
-          }
-        }
-      }
-    },
     "Enable Health access in Settings to see your steps." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -275,28 +253,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "はじめる"
-          }
-        }
-      }
-    },
-    "HIPAA-Conscious" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pensada para HIPAA"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pensée pour la HIPAA"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HIPAAに配慮した設計"
           }
         }
       }
@@ -836,51 +792,6 @@
         }
       }
     },
-    "We don't store where deliveries occur." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No guardamos dónde ocurren los partos."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nous n'enregistrons pas où les accouchements ont lieu."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分娩が行われた場所は保存されません。"
-          }
-        }
-      }
-    },
-    "We'll show your daily step count on the dashboard." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostraremos tu recuento diario de pasos en el panel."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nous afficherons votre nombre de pas quotidien sur le tableau de bord."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "毎日の歩数をダッシュボードに表示します。"
-          }
-        }
-      }
-    },
     "You're All Set!" : {
       "localizations" : {
         "es" : {
@@ -965,6 +876,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分娩医療のプロフェッショナルへ"
+          }
+        }
+      }
+    },
+    "Note Check" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisión de notas"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification des notes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモのチェック"
+          }
+        }
+      }
+    },
+    "Stork warns you when a note looks like it includes a patient's name or record number. The check runs on your device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork te avisa cuando una nota parece incluir el nombre de un paciente o un número de historia clínica. La revisión se hace en tu dispositivo."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork vous avertit quand une note semble contenir le nom d’un patient ou un numéro de dossier. La vérification se fait sur votre appareil."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモに患者の名前やカルテ番号が含まれていそうな場合、Stork が警告します。チェックはお使いのデバイス上で行われます。"
+          }
+        }
+      }
+    },
+    "Stork doesn't record where a delivery happened." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork no registra dónde ocurrió un parto."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork n’enregistre pas où un accouchement a eu lieu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork は分娩が行われた場所を記録しません。"
+          }
+        }
+      }
+    },
+    "Stork shows your daily step count on the dashboard." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork muestra tu recuento diario de pasos en el panel."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork affiche votre nombre de pas quotidien sur le tableau de bord."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stork が毎日の歩数をダッシュボードに表示します。"
           }
         }
       }
