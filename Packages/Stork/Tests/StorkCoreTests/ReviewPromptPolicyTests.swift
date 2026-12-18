@@ -60,9 +60,21 @@ struct ReviewPromptPolicyTests {
         let (policy, _, storage, clock) = make()
         clock.date.addTimeInterval(4 * 86_400)
         policy.record(.csvImported)
+        clock.date.addTimeInterval(121 * 86_400)
         let (next, requester, _, _) = make(version: "1.1", storage: storage, clock: clock)
         next.record(.csvImported)
         #expect(requester.requestCount == 1)
+    }
+
+    @Test("A new version still waits out the 120-day cooldown")
+    func cooldownBetweenPrompts() {
+        let (policy, _, storage, clock) = make()
+        clock.date.addTimeInterval(4 * 86_400)
+        policy.record(.csvImported)
+        clock.date.addTimeInterval(30 * 86_400)
+        let (next, requester, _, _) = make(version: "1.1", storage: storage, clock: clock)
+        next.record(.csvImported)
+        #expect(requester.requestCount == 0)
     }
 
     @Test("First launch is stamped once and survives relaunch")

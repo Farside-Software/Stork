@@ -379,7 +379,7 @@ struct AboutSection: View {
                 Label(String(localized: "Rate Stork", bundle: .module), systemImage: "star.fill")
             }
             ShareLink(
-                item: Company.appPage,
+                item: Company.shareLink,
                 message: Text("Stork is a delivery log for labor and delivery nurses, midwives and OBs.", bundle: .module)
             ) {
                 Label(String(localized: "Share Stork", bundle: .module), systemImage: "square.and.arrow.up")
