@@ -4,8 +4,8 @@
 //
 //  When to ask for an App Store rating: only after a moment the user chose and finished,
 //  never while logging a delivery, never on a loss or remembrance screen, and never on the
-//  milestone celebration that follows a log. At most once per app version and never within
-//  3 days of first launch. Persists behind `KeyValueStoring`, prompts through the
+//  milestone celebration that follows a log. At most once per app version, at least 120 days
+//  apart, and never within 3 days of first launch. Persists behind `KeyValueStoring`, prompts through the
 //  `ReviewRequesting` seam, and takes an injected clock, so every rule is testable.
 //
 
@@ -24,6 +24,7 @@ public final class ReviewPromptPolicy {
     }
 
     public static let lastPromptedVersionKey = "ReviewPrompt.lastPromptedVersion"
+    public static let lastPromptedDateKey = "ReviewPrompt.lastPromptedDate"
     public static let firstLaunchKey = "ReviewPrompt.firstLaunchDate"
     /// Legacy Bool flags, read once to migrate so nobody already prompted is asked again.
     public static let legacyKeys = [
@@ -31,6 +32,8 @@ public final class ReviewPromptPolicy {
         "DeliveryManager.hasPromptedForFifthReview"
     ]
     public static let minimumDaysSinceFirstLaunch = 3
+    /// Never more often than this, whatever the version.
+    public static let minimumDaysBetweenPrompts = 120
 
     private let storage: any KeyValueStoring
     private let requester: (any ReviewRequesting)?
@@ -67,7 +70,10 @@ public final class ReviewPromptPolicy {
         guard storage.string(forKey: Self.lastPromptedVersionKey) != appVersion else { return }
         guard let stamp = storage.string(forKey: Self.firstLaunchKey), let first = Self.parse(stamp) else { return }
         guard now().timeIntervalSince(first) >= Double(Self.minimumDaysSinceFirstLaunch) * 86_400 else { return }
+        if let lastStamp = storage.string(forKey: Self.lastPromptedDateKey), let last = Self.parse(lastStamp),
+           now().timeIntervalSince(last) < Double(Self.minimumDaysBetweenPrompts) * 86_400 { return }
         storage.set(appVersion, forKey: Self.lastPromptedVersionKey)
+        storage.set(Self.format(now()), forKey: Self.lastPromptedDateKey)
         requester.requestReview()
     }
 

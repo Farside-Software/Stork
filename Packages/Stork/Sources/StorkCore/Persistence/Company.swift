@@ -21,6 +21,8 @@ nonisolated public enum Company {
 
     /// The app's page, support page and privacy policy on the site.
     public static var appPage: URL { page("/stork") }
+    /// What Share Stork hands to the share sheet; `ct` attributes installs to in-app sharing.
+    public static var shareLink: URL { page("/go/stork?ct=inapp_share") }
     public static var support: URL { page("/support") }
     public static var privacy: URL { page("/privacy") }
 }

@@ -83,7 +83,7 @@ struct OnboardingFeaturePage: View {
                 return OnboardingPresentation(
                     icon: "checkmark.circle.fill", tint: .green,
                     title: String(localized: "Health Connected", bundle: .module),
-                    subtitle: String(localized: "We'll show your daily step count on the dashboard.", bundle: .module))
+                    subtitle: String(localized: "Stork shows your daily step count on the dashboard.", bundle: .module))
             } else if healthManager.lastError != nil {
                 return OnboardingPresentation(
                     icon: "heart.slash.fill", tint: .orange,
@@ -113,11 +113,11 @@ struct OnboardingFeaturePage: View {
                 OnboardingRowDivider()
                 OnboardingFeatureRow(icon: "person.fill.questionmark", tint: .storkOrangeInk, title: String(localized: "No Patient Data", bundle: .module), detail: String(localized: "Only your personal delivery stats are tracked.", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "building.2", tint: .storkPinkInk, title: String(localized: "No Hospital Data", bundle: .module), detail: String(localized: "We don't store where deliveries occur.", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "building.2", tint: .storkPinkInk, title: String(localized: "No Hospital Data", bundle: .module), detail: String(localized: "Stork doesn't record where a delivery happened.", bundle: .module), compact: compact)
                 OnboardingRowDivider()
                 OnboardingFeatureRow(icon: "location.slash", tint: .storkPurpleInk, title: String(localized: "No Tracking", bundle: .module), detail: String(localized: "Location is used only if you choose to add a weather snapshot while logging, and is never stored.", bundle: .module), compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "checkmark.shield.fill", tint: .green, title: String(localized: "HIPAA-Conscious", bundle: .module), detail: String(localized: "Designed so you never enter protected health information.", bundle: .module), compact: compact)
+                OnboardingFeatureRow(icon: "text.magnifyingglass", tint: .green, title: String(localized: "Note Check", bundle: .module), detail: String(localized: "Stork warns you when a note looks like it includes a patient's name or record number. The check runs on your device.", bundle: .module), compact: compact)
             }
         case .health:
             OnboardingFeatureCard {
